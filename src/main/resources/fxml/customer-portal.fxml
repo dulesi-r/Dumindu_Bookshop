@@ -1,0 +1,312 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="lk.dumindu.bookshop.controller.CustomerPortalController"
+            prefWidth="1280"
+            prefHeight="800"
+            minWidth="1024"
+            minHeight="650"
+            styleClass="portal-page">
+
+    <stylesheets>
+        <URL value="@../css/theme.css"/>
+    </stylesheets>
+
+    <!-- TOP HEADER -->
+    <top>
+        <VBox spacing="0">
+
+            <HBox alignment="CENTER_LEFT"
+                  spacing="18"
+                  styleClass="portal-topbar">
+
+                <padding>
+                    <Insets top="15" right="28" bottom="15" left="28"/>
+                </padding>
+
+                <Label text="📖" styleClass="portal-brand-icon"/>
+
+                <VBox spacing="2">
+                    <Label text="DUMINDU BOOKSHOP"
+                           styleClass="portal-brand"/>
+                    <Label text="BOOKS • STATIONERY • MORE"
+                           styleClass="portal-brand-caption"/>
+                </VBox>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <VBox alignment="CENTER_RIGHT" spacing="3">
+                    <Label text="CUSTOMER ACCOUNT"
+                           styleClass="portal-account-caption"/>
+                    <Label fx:id="welcomeLabel"
+                           text="Welcome"
+                           styleClass="welcome-label"/>
+                </VBox>
+
+                <Button text="Logout"
+                        onAction="#logout"
+                        styleClass="portal-logout"/>
+            </HBox>
+
+            <HBox alignment="CENTER_LEFT"
+                  spacing="30"
+                  styleClass="portal-navigation">
+
+                <padding>
+                    <Insets top="13" right="30" bottom="13" left="30"/>
+                </padding>
+
+                <Label text="HOME" styleClass="portal-nav-active"/>
+                <Label text="BOOKS" styleClass="portal-nav-item"/>
+                <Label text="STATIONERY" styleClass="portal-nav-item"/>
+                <Label text="OFFICE SUPPLIES" styleClass="portal-nav-item"/>
+                <Label text="ART &amp; CRAFTS" styleClass="portal-nav-item"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label text="MY ORDERS" styleClass="portal-nav-item"/>
+            </HBox>
+
+        </VBox>
+    </top>
+
+    <!-- MAIN CONTENT -->
+    <center>
+        <ScrollPane fitToWidth="true"
+                    fitToHeight="false"
+                    hbarPolicy="NEVER"
+                    styleClass="portal-scroll">
+
+            <content>
+                <VBox spacing="20" styleClass="portal-content">
+
+                    <padding>
+                        <Insets top="24" right="28" bottom="28" left="28"/>
+                    </padding>
+
+                    <!-- HERO -->
+                    <VBox spacing="10" styleClass="portal-hero">
+
+                        <Label text="YOUR WORLD OF KNOWLEDGE"
+                               styleClass="portal-eyebrow"/>
+
+                        <Label text="Discover. Learn. Create."
+                               styleClass="portal-hero-title"/>
+
+                        <Label text="Explore books, stationery, office supplies and creative essentials."
+                               wrapText="true"
+                               styleClass="portal-hero-copy"/>
+
+                        <Label text="Everything you need, all in one place."
+                               styleClass="portal-hero-note"/>
+
+                    </VBox>
+
+                    <!-- SEARCH -->
+                    <VBox spacing="12" styleClass="portal-search-card">
+
+                        <Label text="Find what you need"
+                               styleClass="portal-section-heading"/>
+
+                        <HBox spacing="12" alignment="CENTER_LEFT">
+
+                            <TextField fx:id="searchField"
+                                       promptText="Search books, products..."
+                                       onAction="#search"
+                                       styleClass="portal-search-field"
+                                       HBox.hgrow="ALWAYS"/>
+
+                            <ComboBox fx:id="categoryBox"
+                                      prefWidth="190"
+                                      minWidth="160"
+                                      onAction="#search"
+                                      styleClass="portal-category-box"/>
+
+                            <Button text="Search"
+                                    onAction="#search"
+                                    styleClass="primary-button"/>
+
+                        </HBox>
+                    </VBox>
+
+                    <!-- PRODUCTS AND CART -->
+                    <SplitPane dividerPositions="0.66"
+                               minHeight="510"
+                               prefHeight="550"
+                               styleClass="portal-split">
+
+                        <items>
+
+                            <!-- PRODUCT SECTION -->
+                            <VBox spacing="14"
+                                  minWidth="480"
+                                  styleClass="portal-products-panel">
+
+                                <HBox alignment="CENTER_LEFT">
+                                    <VBox spacing="4">
+                                        <Label text="Available Products"
+                                               styleClass="portal-section-heading"/>
+                                        <Label text="Browse our available collection"
+                                               styleClass="portal-muted"/>
+                                    </VBox>
+                                    <Region HBox.hgrow="ALWAYS"/>
+                                    <Label text="SHOP"
+                                           styleClass="portal-small-tag"/>
+                                </HBox>
+
+                                <ListView fx:id="productList"
+                                          VBox.vgrow="ALWAYS"
+                                          minHeight="360"
+                                          styleClass="portal-product-list"/>
+
+                                <Button text="＋   Add Selected Product to Cart"
+                                        onAction="#addToCart"
+                                        maxWidth="Infinity"
+                                        styleClass="primary-button portal-add-button"/>
+
+                            </VBox>
+
+                            <!-- CART AND ORDERS -->
+                            <ScrollPane fitToWidth="true"
+                                        hbarPolicy="NEVER"
+                                        minWidth="320"
+                                        prefViewportWidth="360"
+                                        styleClass="portal-cart-scroll">
+
+                                <content>
+                                    <VBox spacing="14"
+                                          minWidth="300"
+                                          styleClass="portal-cart-panel">
+
+                                        <!-- CART -->
+                                        <VBox spacing="12"
+                                              styleClass="portal-card">
+
+                                            <HBox alignment="CENTER_LEFT">
+                                                <Label text="🛒  My Cart"
+                                                       styleClass="portal-section-heading"/>
+                                                <Region HBox.hgrow="ALWAYS"/>
+                                                <Label fx:id="cartCountLabel"
+                                                       text="0"
+                                                       styleClass="portal-cart-count"/>
+                                            </HBox>
+
+                                            <Label text="Your selected products"
+                                                   styleClass="portal-muted"/>
+
+                                            <ListView fx:id="cartList"
+                                                      prefHeight="120"
+                                                      minHeight="90"
+                                                      styleClass="portal-cart-list"/>
+
+                                            <Separator/>
+
+                                            <Label text="Delivery Address"
+                                                   styleClass="portal-field-heading"/>
+
+                                            <TextArea fx:id="deliveryAddressField"
+                                                      promptText="House / street, town, district, postal code"
+                                                      prefRowCount="3"
+                                                      wrapText="true"
+                                                      styleClass="portal-address-field"/>
+
+                                            <Label text="Payment Method"
+                                                   styleClass="portal-field-heading"/>
+
+                                            <ComboBox fx:id="paymentMethodBox"
+                                                      maxWidth="Infinity"
+                                                      styleClass="portal-category-box"/>
+
+                                            <Label text="Pay in cash when your order is delivered."
+                                                   wrapText="true"
+                                                   styleClass="portal-muted"/>
+
+                                            <Button text="Place Order"
+                                                    onAction="#checkout"
+                                                    maxWidth="Infinity"
+                                                    styleClass="primary-button"/>
+
+                                        </VBox>
+
+                                        <!-- MY ORDERS -->
+                                        <VBox spacing="10"
+                                              styleClass="portal-card">
+
+                                            <Label text="My Orders"
+                                                   styleClass="portal-section-heading"/>
+
+                                            <Label text="View your recent orders"
+                                                   styleClass="portal-muted"/>
+
+                                            <ListView fx:id="ordersList"
+                                                      prefHeight="115"
+                                                      minHeight="85"
+                                                      styleClass="portal-orders-list"/>
+
+                                            <Separator/>
+
+                                            <Label text="Delivery Tracking"
+                                                   styleClass="portal-field-heading"/>
+
+                                            <HBox spacing="7">
+                                                <TextField fx:id="trackingSaleIdField"
+                                                           promptText="Order ID"
+                                                           HBox.hgrow="ALWAYS"
+                                                           styleClass="portal-search-field"/>
+
+                                                <Button text="Track"
+                                                        onAction="#trackSelectedOrder"
+                                                        styleClass="primary-button"/>
+                                            </HBox>
+
+                                            <Button text="↻  Refresh Orders"
+                                                    onAction="#loadOrders"
+                                                    maxWidth="Infinity"
+                                                    styleClass="outline-button"/>
+
+                                            <ListView fx:id="trackingList"
+                                                      prefHeight="100"
+                                                      minHeight="75"
+                                                      styleClass="portal-tracking-list"/>
+
+                                        </VBox>
+
+                                    </VBox>
+                                </content>
+                            </ScrollPane>
+
+                        </items>
+                    </SplitPane>
+
+                    <!-- STATUS -->
+                    <HBox alignment="CENTER_LEFT"
+                          styleClass="portal-status-bar">
+                        <Label text="●"
+                               styleClass="portal-status-dot"/>
+                        <Label fx:id="statusLabel"
+                               text="Welcome to Dumindu Bookshop."
+                               wrapText="true"
+                               styleClass="portal-status-text"/>
+                    </HBox>
+
+                </VBox>
+            </content>
+        </ScrollPane>
+    </center>
+
+    <!-- FOOTER -->
+    <bottom>
+        <HBox alignment="CENTER"
+              styleClass="portal-footer">
+            <padding>
+                <Insets top="12" right="20" bottom="12" left="20"/>
+            </padding>
+            <Label text="DUMINDU BOOKSHOP  •  Discover  •  Learn  •  Create"
+                   styleClass="portal-footer-text"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

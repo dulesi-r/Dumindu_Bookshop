@@ -1,0 +1,23 @@
+# Maven / Java
+/target/
+*.class
+*.log
+
+# Database credentials
+src/main/resources/db/db.properties
+
+# IDE settings
+.idea/
+*.iml
+
+# Local database backups
+/backups/
+*.sql
+*.sql.gz
+*.sha256
+
+# Local receipts
+/receipts/
+
+# Operating system
+.DS_Store

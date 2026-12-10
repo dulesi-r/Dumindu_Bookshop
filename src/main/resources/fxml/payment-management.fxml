@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/25"
+            xmlns:fx="http://javafx.com/fxml/1"
+            styleClass="page"
+            prefWidth="1280" prefHeight="800">
+    <stylesheets>
+        <URL value="@../css/theme.css"/>
+    </stylesheets>
+    <top>
+        <VBox spacing="10">
+            <HBox alignment="CENTER_LEFT" spacing="16" styleClass="topbar">
+                <padding><Insets top="16" right="24" bottom="16" left="24"/></padding>
+                <Label text="DUMINDU BOOKSHOP" styleClass="brand-small"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label text="STAFF WORKSPACE" styleClass="muted"/>
+            </HBox>
+            <VBox spacing="4">
+                <padding><Insets top="8" right="24" bottom="8" left="24"/></padding>
+                <Label text="Payments &amp; Reconciliation" styleClass="section-title"/>
+                <Label text="Review COD collections, payments and reconciliation" styleClass="muted"/>
+            </VBox>
+        </VBox>
+    </top>
+    <center>
+        <VBox spacing="14">
+            <padding><Insets top="14" right="24" bottom="20" left="24"/></padding>
+            <HBox spacing="12">
+                <VBox styleClass="form-panel" spacing="4" HBox.hgrow="ALWAYS">
+                    <Label text="WORKSPACE" styleClass="muted"/>
+                    <Label text="Payments" styleClass="section-title"/>
+                </VBox>
+                <VBox styleClass="form-panel" spacing="4" prefWidth="190">
+                    <Label text="BRANCH" styleClass="muted"/>
+                    <Label text="Main Branch" styleClass="section-title"/>
+                </VBox>
+            </HBox>
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <TextField promptText="Search payment or invoice" HBox.hgrow="ALWAYS"/>
+                <Button text="Search" styleClass="primary-button"/>
+                <Button text="Clear" styleClass="outline-button"/>
+                <Button text="Refresh" styleClass="outline-button"/>
+            </HBox>
+            <TableView VBox.vgrow="ALWAYS" prefHeight="300">
+                <columns>
+                            <TableColumn text="Payment ID" prefWidth="145"/>
+                            <TableColumn text="Invoice" prefWidth="145"/>
+                            <TableColumn text="Customer" prefWidth="145"/>
+                            <TableColumn text="Method" prefWidth="145"/>
+                            <TableColumn text="Amount (LKR)" prefWidth="145"/>
+                            <TableColumn text="Status" prefWidth="145"/>
+                </columns>
+            </TableView>
+            <VBox spacing="10" styleClass="form-panel">
+                <padding><Insets top="14" right="16" bottom="14" left="16"/></padding>
+                <Label text="Invoice Number" styleClass="section-title"/>
+                <GridPane hgap="12" vgap="10">
+                    <columnConstraints>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                    </columnConstraints>
+                            <TextField promptText="Invoice Number" prefWidth="220"/>
+                            <TextField promptText="Payment Status" prefWidth="220"/>
+                            <TextField promptText="Collected Amount (LKR)" prefWidth="220"/>
+                            <TextField promptText="Reference" prefWidth="220"/>
+                </GridPane>
+                <HBox spacing="8" alignment="CENTER_RIGHT">
+                    <Label text="Ready" styleClass="muted"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button text="New" styleClass="outline-button"/>
+                    <Button text="Save Changes" styleClass="primary-button"/>
+                    <Button text="Deactivate / Delete" styleClass="outline-button"/>
+                </HBox>
+            </VBox>
+        </VBox>
+    </center>
+    <bottom>
+        <HBox alignment="CENTER_LEFT">
+            <padding><Insets top="8" right="24" bottom="12" left="24"/></padding>
+            <Label text="Dumindu Bookshop  •  LKR  •  Main Branch" styleClass="muted"/>
+        </HBox>
+    </bottom>
+</BorderPane>

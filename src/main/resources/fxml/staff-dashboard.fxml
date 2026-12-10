@@ -1,0 +1,1045 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/25"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="lk.dumindu.bookshop.controller.StaffDashboardController"
+            styleClass="page"
+            prefWidth="1280"
+            prefHeight="800">
+
+  <stylesheets>
+    <URL value="@../css/theme.css" />
+  </stylesheets>
+
+  <top>
+    <VBox spacing="12">
+      <HBox styleClass="topbar" alignment="CENTER_LEFT" spacing="18">
+        <padding>
+          <Insets top="14" right="24" bottom="14" left="24" />
+        </padding>
+        <Label text="DUMINDU BOOKSHOP" styleClass="brand-small" />
+        <Region HBox.hgrow="ALWAYS" />
+        <Label fx:id="welcomeLabel" text="Welcome" styleClass="welcome-label" />
+        <Button text="Logout" onAction="#logout" styleClass="outline-button" />
+      </HBox>
+
+      <HBox alignment="CENTER_LEFT" spacing="12">
+        <padding>
+          <Insets top="6" right="24" bottom="6" left="24" />
+        </padding>
+        <Label text="STAFF WORKSPACE" styleClass="section-title" />
+        <Region HBox.hgrow="ALWAYS" />
+        <Label fx:id="roleLabel" text="Role" styleClass="muted" />
+        <Button text="Refresh" onAction="#refreshAll" styleClass="outline-button" />
+      </HBox>
+    </VBox>
+  </top>
+
+  <left>
+    <VBox fx:id="staffSidebar"
+          spacing="7"
+          minWidth="235"
+          prefWidth="235"
+          maxWidth="235"
+          styleClass="staff-sidebar">
+
+      <padding>
+        <Insets top="24" right="12" bottom="20" left="12" />
+      </padding>
+
+      <Label text="DUMINDU BOOKSHOP"
+             styleClass="sidebar-heading"
+             wrapText="false"
+             maxWidth="Infinity" />
+
+      <Label text="BOOKSHOP MANAGEMENT" styleClass="sidebar-caption" />
+
+      <VBox styleClass="sidebar-workspace" spacing="5">
+        <Label text="WORKSPACE" styleClass="sidebar-caption" />
+        <Label text="Main Branch  ▾" styleClass="sidebar-workspace-name" />
+      </VBox>
+
+      <Button fx:id="navDashboard" text="▦   Dashboard"
+              onAction="#openDashboard"
+              styleClass="nav-button nav-active"
+              maxWidth="Infinity" />
+
+      <Button fx:id="navUsers" text="♙   Users"
+              onAction="#openUsers"
+              styleClass="nav-button"
+              maxWidth="Infinity" />
+
+      <Button fx:id="navEmployees" text="♧   Employees"
+              onAction="#openEmployees"
+              styleClass="nav-button"
+              maxWidth="Infinity" />
+
+      <Button fx:id="navCategories" text="▤   Categories"
+              onAction="#openCategories"
+              styleClass="nav-button"
+              maxWidth="Infinity" />
+
+      <Button fx:id="navProducts" text="▣   Products"
+              onAction="#openProducts"
+              styleClass="nav-button"
+              maxWidth="Infinity" />
+
+      <Button fx:id="navSuppliers" text="▥   Suppliers"
+              onAction="#openSuppliers"
+              styleClass="nav-button"
+              maxWidth="Infinity" />
+
+      <Button fx:id="navCustomers" text="♧   Customers"
+              onAction="#openCustomers"
+              styleClass="nav-button"
+              maxWidth="Infinity" />
+
+      <Button fx:id="navPurchases" text="▣   Purchases"
+              onAction="#openPurchases"
+              styleClass="nav-button"
+              maxWidth="Infinity" />
+
+      <Button fx:id="navSales" text="▤   Sales &amp; Billing"
+              onAction="#openSales"
+              styleClass="nav-button"
+              maxWidth="Infinity" />
+
+      <Button fx:id="navPayments" text="＄   Payments"
+              onAction="#openPayments"
+              styleClass="nav-button"
+              maxWidth="Infinity" />
+
+      <Button fx:id="navStock" text="▦   Stock"
+              onAction="#openStock"
+              styleClass="nav-button"
+              maxWidth="Infinity" />
+
+      <Button fx:id="navRequests" text="☷   Customer Requests"
+              onAction="#openRequests"
+              styleClass="nav-button"
+              maxWidth="Infinity" />
+
+      <Button fx:id="navReports" text="▥   Reports"
+              onAction="#openReports"
+              styleClass="nav-button"
+              maxWidth="Infinity" />
+
+      <VBox styleClass="sidebar-account" spacing="4">
+        <Label text="SIGNED IN" styleClass="sidebar-caption" />
+        <Label text="Staff workspace" styleClass="sidebar-account-name" />
+      </VBox>
+    </VBox>
+  </left>
+
+  <center>
+    <VBox spacing="14">
+      <padding>
+        <Insets top="12" right="24" bottom="18" left="24" />
+      </padding>
+
+      <TabPane fx:id="mainTabs"
+               tabClosingPolicy="UNAVAILABLE"
+               VBox.vgrow="ALWAYS"
+               styleClass="main-tabs">
+
+        <tabs>
+
+          <!-- DASHBOARD -->
+          <Tab text="Dashboard" fx:id="dashboardTab" closable="false">
+            <ScrollPane fitToWidth="true"
+                        hbarPolicy="NEVER"
+                        vbarPolicy="AS_NEEDED"
+                        styleClass="dashboard-scroll">
+
+              <content>
+                <VBox spacing="16" styleClass="dashboard-content">
+                  <padding>
+                    <Insets top="16" right="18" bottom="18" left="18" />
+                  </padding>
+
+                  <HBox alignment="CENTER_LEFT"
+                        spacing="12"
+                        styleClass="dashboard-heading">
+
+                    <VBox spacing="4">
+                      <Label text="Dashboard" styleClass="dashboard-title" />
+                      <Label fx:id="accessLabel"
+                             text="MySQL connected workspace"
+                             styleClass="dashboard-subtitle" />
+                    </VBox>
+
+                    <Region HBox.hgrow="ALWAYS" />
+
+                    <Button text="Refresh data"
+                            onAction="#refreshAll"
+                            styleClass="outline-button" />
+                  </HBox>
+
+                  <HBox spacing="12" styleClass="dashboard-stats">
+                    <VBox styleClass="dashboard-stat-card" HBox.hgrow="ALWAYS">
+                      <Label text="Active Products" />
+                      <Label fx:id="productsMetric" text="—" styleClass="card-title" />
+                    </VBox>
+
+                    <VBox styleClass="dashboard-stat-card" HBox.hgrow="ALWAYS">
+                      <Label text="Sales Today" />
+                      <Label fx:id="salesMetric" text="—" styleClass="card-title" />
+                    </VBox>
+
+                    <VBox styleClass="dashboard-stat-card" HBox.hgrow="ALWAYS">
+                      <Label text="Low Stock" />
+                      <Label fx:id="lowMetric" text="—" styleClass="card-title" />
+                    </VBox>
+
+                    <VBox styleClass="dashboard-stat-card" HBox.hgrow="ALWAYS">
+                      <Label text="Pending Requests" />
+                      <Label fx:id="requestsMetric" text="—" styleClass="card-title" />
+                    </VBox>
+                  </HBox>
+
+                  <HBox spacing="16" styleClass="dashboard-chart-row">
+                    <VBox spacing="10"
+                          styleClass="dashboard-panel"
+                          HBox.hgrow="ALWAYS"
+                          prefWidth="590">
+
+                      <VBox spacing="3">
+                        <Label text="Monthly sales" styleClass="dashboard-panel-title" />
+                        <Label text="Revenue performance" styleClass="dashboard-panel-subtitle" />
+                      </VBox>
+
+                      <BarChart fx:id="monthlySalesChart"
+                                animated="false"
+                                legendVisible="false"
+                                prefHeight="220"
+                                minHeight="190"
+                                styleClass="dashboard-bar-chart">
+                        <xAxis>
+                          <CategoryAxis label="Month" />
+                        </xAxis>
+                        <yAxis>
+                          <NumberAxis label="Sales (LKR)" forceZeroInRange="true" />
+                        </yAxis>
+                      </BarChart>
+
+                      <HBox alignment="CENTER_LEFT"
+                            spacing="7"
+                            styleClass="dashboard-chart-legend">
+                        <Region styleClass="chart-legend-swatch chart-legend-burgundy" />
+                        <Label text="Monthly sales revenue (LKR)"
+                               styleClass="chart-legend-label" />
+                      </HBox>
+
+                      <Label text="Sales chart will populate as reporting data becomes available."
+                             fx:id="salesChartEmptyLabel"
+                             styleClass="chart-empty-note"
+                             wrapText="true" />
+                    </VBox>
+
+                    <VBox spacing="10"
+                          styleClass="dashboard-panel dashboard-stock-panel"
+                          HBox.hgrow="ALWAYS"
+                          prefWidth="330">
+
+                      <VBox spacing="3">
+                        <Label text="Stock by category" styleClass="dashboard-panel-title" />
+                        <Label text="Current inventory mix" styleClass="dashboard-panel-subtitle" />
+                      </VBox>
+
+                      <PieChart fx:id="stockCategoryChart"
+                                animated="false"
+                                legendVisible="false"
+                                labelsVisible="false"
+                                prefHeight="190"
+                                minHeight="170"
+                                styleClass="dashboard-pie-chart" />
+
+                      <FlowPane fx:id="stockLegendPane"
+                                hgap="12"
+                                vgap="7"
+                                styleClass="dashboard-chart-legend" />
+
+                      <Label text="Category distribution will appear when inventory analytics are connected."
+                             fx:id="stockChartEmptyLabel"
+                             styleClass="chart-empty-note"
+                             wrapText="true" />
+                    </VBox>
+                  </HBox>
+
+                  <VBox spacing="10"
+                        styleClass="dashboard-panel dashboard-recent-panel">
+
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                      <VBox spacing="3">
+                        <Label text="Recent sales" styleClass="dashboard-panel-title" />
+                        <Label text="Latest transactions from your bookshop"
+                               styleClass="dashboard-panel-subtitle" />
+                      </VBox>
+
+                      <Region HBox.hgrow="ALWAYS" />
+
+                      <Button text="Refresh sales"
+                              onAction="#refreshDashboardSales"
+                              styleClass="text-button" />
+                    </HBox>
+
+                    <TableView VBox.vgrow="ALWAYS"
+                               fx:id="recentSalesTable"
+                               prefHeight="175"
+                               minHeight="130"
+                               styleClass="dashboard-recent-table">
+                      <columns>
+                        <TableColumn fx:id="recentSaleIdCol" text="Sale ID" prefWidth="90" />
+                        <TableColumn fx:id="recentInvoiceCol" text="Invoice" prefWidth="130" />
+                        <TableColumn fx:id="recentDateCol" text="Date &amp; time" prefWidth="180" />
+                        <TableColumn fx:id="recentTotalCol" text="Amount (LKR)" prefWidth="140" />
+                        <TableColumn fx:id="recentStatusCol" text="Status" prefWidth="110" />
+                        <TableColumn fx:id="recentCustomerCol" text="Customer" prefWidth="180" />
+                      </columns>
+                    </TableView>
+                  </VBox>
+                </VBox>
+              </content>
+            </ScrollPane>
+          </Tab>
+
+          <!-- PRODUCTS -->
+          <Tab fx:id="productsTab" text="Products">
+            <BorderPane>
+              <center>
+                <TableView fx:id="productTable">
+                  <columns>
+                    <TableColumn fx:id="skuCol" text="SKU" prefWidth="105" />
+                    <TableColumn fx:id="nameCol" text="Product" prefWidth="180" />
+                    <TableColumn fx:id="categoryCol" text="Category" prefWidth="125" />
+                    <TableColumn fx:id="descriptionCol" text="Description" prefWidth="220" />
+                    <TableColumn fx:id="priceCol" text="Selling Price" prefWidth="120" />
+                    <TableColumn fx:id="costCol" text="Cost" prefWidth="110" />
+                    <TableColumn fx:id="qtyCol" text="Stock" prefWidth="75" />
+                    <TableColumn fx:id="statusCol" text="Status" prefWidth="90" />
+                  </columns>
+                </TableView>
+              </center>
+
+              <bottom>
+                <VBox spacing="8" styleClass="form-panel">
+                  <padding>
+                    <Insets top="14" right="14" bottom="14" left="14" />
+                  </padding>
+
+                  <HBox spacing="8">
+                    <TextField fx:id="productSearch"
+                               promptText="Search SKU or product name"
+                               HBox.hgrow="ALWAYS" />
+                    <Button text="Search" onAction="#searchProducts" />
+                    <Button text="Refresh" onAction="#refreshProducts"
+                            styleClass="outline-button" />
+                    <Button text="New" onAction="#newProduct" />
+                  </HBox>
+
+                  <GridPane hgap="10" vgap="8">
+                    <columnConstraints>
+                      <ColumnConstraints hgrow="ALWAYS" />
+                      <ColumnConstraints hgrow="ALWAYS" />
+                      <ColumnConstraints hgrow="ALWAYS" />
+                      <ColumnConstraints hgrow="ALWAYS" />
+                    </columnConstraints>
+
+                    <Label text="SKU" GridPane.rowIndex="0" GridPane.columnIndex="0" />
+                    <Label text="Product name" GridPane.rowIndex="0" GridPane.columnIndex="1" />
+                    <Label text="Category" GridPane.rowIndex="0" GridPane.columnIndex="2" />
+                    <Label text="Status" GridPane.rowIndex="0" GridPane.columnIndex="3" />
+
+                    <TextField fx:id="skuField" promptText="SKU"
+                               maxWidth="Infinity"
+                               GridPane.rowIndex="1" GridPane.columnIndex="0" />
+                    <TextField fx:id="productNameField" promptText="Product name"
+                               maxWidth="Infinity"
+                               GridPane.rowIndex="1" GridPane.columnIndex="1" />
+                    <ComboBox fx:id="productCategory" promptText="Category"
+                              maxWidth="Infinity"
+                              GridPane.rowIndex="1" GridPane.columnIndex="2" />
+                    <ComboBox fx:id="productStatus" maxWidth="Infinity"
+                              GridPane.rowIndex="1" GridPane.columnIndex="3" />
+
+                    <Label text="Selling price (LKR)" GridPane.rowIndex="2" GridPane.columnIndex="0" />
+                    <Label text="Cost price (LKR)" GridPane.rowIndex="2" GridPane.columnIndex="1" />
+                    <Label text="Quantity" GridPane.rowIndex="2" GridPane.columnIndex="2" />
+                    <Label text="Reorder level" GridPane.rowIndex="2" GridPane.columnIndex="3" />
+
+                    <TextField fx:id="priceField" promptText="0.00"
+                               maxWidth="Infinity"
+                               GridPane.rowIndex="3" GridPane.columnIndex="0" />
+                    <TextField fx:id="costField" promptText="0.00"
+                               maxWidth="Infinity"
+                               GridPane.rowIndex="3" GridPane.columnIndex="1" />
+                    <TextField fx:id="qtyField" promptText="0"
+                               maxWidth="Infinity"
+                               GridPane.rowIndex="3" GridPane.columnIndex="2" />
+                    <TextField fx:id="reorderField" promptText="5"
+                               maxWidth="Infinity"
+                               GridPane.rowIndex="3" GridPane.columnIndex="3" />
+                  </GridPane>
+
+                  <TextArea fx:id="productDescription"
+                            promptText="Product description"
+                            prefRowCount="2" />
+
+                  <HBox spacing="8">
+                    <Button text="Save Product"
+                            onAction="#saveProduct"
+                            styleClass="primary-button" />
+                    <Button text="Deactivate Selected"
+                            onAction="#deactivateProduct"
+                            styleClass="outline-button" />
+                  </HBox>
+                </VBox>
+              </bottom>
+            </BorderPane>
+          </Tab>
+
+          <!-- POS -->
+          <Tab fx:id="posTab" text="POS Billing">
+            <VBox spacing="12">
+              <padding>
+                <Insets top="16" right="16" bottom="16" left="16" />
+              </padding>
+
+              <Label text="Counter checkout" styleClass="section-title" />
+
+              <HBox spacing="8">
+                <ComboBox fx:id="posProductBox"
+                          promptText="Select active product"
+                          maxWidth="Infinity"
+                          HBox.hgrow="ALWAYS" />
+                <TextField fx:id="posQuantityField" text="1"
+                           promptText="Qty" prefWidth="80" />
+                <Button text="Add to cart"
+                        onAction="#addPosItem"
+                        styleClass="primary-button" />
+              </HBox>
+
+              <ListView fx:id="posCartList" VBox.vgrow="ALWAYS" />
+
+              <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Payment" />
+                <ComboBox fx:id="posPaymentBox" />
+                <Label text="Receipt" />
+                <ComboBox fx:id="posReceiptBox" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Button text="Clear" onAction="#clearPosCart" />
+                <Button text="Complete Sale"
+                        onAction="#completePosSale"
+                        styleClass="primary-button" />
+              </HBox>
+            </VBox>
+          </Tab>
+
+          <!-- CATEGORIES -->
+          <Tab fx:id="categoriesTab" text="Categories">
+            <BorderPane>
+              <center>
+                <TableView fx:id="categoryTable">
+                  <columns>
+                    <TableColumn fx:id="categoryNameCol" text="Category" prefWidth="220" />
+                    <TableColumn fx:id="categoryDescCol" text="Description" prefWidth="500" />
+                    <TableColumn fx:id="categoryStatusCol" text="Status" prefWidth="120" />
+                  </columns>
+                </TableView>
+              </center>
+
+              <bottom>
+                <VBox spacing="8" styleClass="form-panel">
+                  <padding>
+                    <Insets top="14" right="14" bottom="14" left="14" />
+                  </padding>
+
+                  <TextField fx:id="categoryNameField" promptText="Category name" />
+                  <TextArea fx:id="categoryDescriptionField"
+                            promptText="Description"
+                            prefRowCount="2" />
+
+                  <HBox spacing="8">
+                    <ComboBox fx:id="categoryStatus" promptText="Status" />
+                    <Button text="Save Category"
+                            onAction="#saveCategory"
+                            styleClass="primary-button" />
+                    <Button text="New" onAction="#newCategory" />
+                    <Button text="Delete Selected"
+                            onAction="#deleteCategory"
+                            styleClass="outline-button" />
+                  </HBox>
+                </VBox>
+              </bottom>
+            </BorderPane>
+          </Tab>
+
+          <!-- SUPPLIERS -->
+          <Tab fx:id="suppliersTab" text="Suppliers">
+            <BorderPane>
+              <center>
+                <TableView fx:id="supplierTable">
+                  <columns>
+                    <TableColumn fx:id="supplierNameCol" text="Company" prefWidth="220" />
+                    <TableColumn fx:id="supplierContactCol" text="Contact Person" prefWidth="180" />
+                    <TableColumn fx:id="supplierPhoneCol" text="Phone" prefWidth="140" />
+                    <TableColumn fx:id="supplierEmailCol" text="Email" prefWidth="220" />
+                    <TableColumn fx:id="supplierStatusCol" text="Status" prefWidth="100" />
+                  </columns>
+                </TableView>
+              </center>
+
+              <bottom>
+                <VBox spacing="8" styleClass="form-panel">
+                  <padding>
+                    <Insets top="14" right="14" bottom="14" left="14" />
+                  </padding>
+
+                  <GridPane hgap="10" vgap="8">
+                    <columnConstraints>
+                      <ColumnConstraints hgrow="ALWAYS" />
+                      <ColumnConstraints hgrow="ALWAYS" />
+                    </columnConstraints>
+
+                    <TextField fx:id="supplierNameField"
+                               promptText="Company name"
+                               GridPane.rowIndex="0" GridPane.columnIndex="0" />
+                    <TextField fx:id="supplierContactField"
+                               promptText="Contact person"
+                               GridPane.rowIndex="0" GridPane.columnIndex="1" />
+                    <TextField fx:id="supplierPhoneField"
+                               promptText="Phone"
+                               GridPane.rowIndex="1" GridPane.columnIndex="0" />
+                    <TextField fx:id="supplierEmailField"
+                               promptText="Email"
+                               GridPane.rowIndex="1" GridPane.columnIndex="1" />
+                  </GridPane>
+
+                  <HBox spacing="8">
+                    <ComboBox fx:id="supplierStatus" promptText="Status" />
+                    <Button text="Save Supplier"
+                            onAction="#saveSupplier"
+                            styleClass="primary-button" />
+                    <Button text="New" onAction="#newSupplier" />
+                    <Button text="Deactivate Selected"
+                            onAction="#deactivateSupplier"
+                            styleClass="outline-button" />
+                  </HBox>
+                </VBox>
+              </bottom>
+            </BorderPane>
+          </Tab>
+
+          <!-- OPERATIONS AND REPORTS -->
+          <Tab fx:id="operationsTab" text="Operations &amp; Reports">
+            <TabPane fx:id="operationsTabs"
+                     tabClosingPolicy="UNAVAILABLE">
+
+              <tabs>
+
+                <!-- EMPLOYEES -->
+                <Tab fx:id="employeesTab" text="Employees">
+                  <VBox spacing="9">
+                    <padding>
+                      <Insets top="12" right="12" bottom="12" left="12" />
+                    </padding>
+
+                    <Label text="Employee directory" styleClass="section-title" />
+
+                    <TableView fx:id="employeesOpsTable" VBox.vgrow="ALWAYS">
+                      <columns>
+                        <TableColumn fx:id="employeesOpsCol"
+                                     text="Employee ID | Name | Position | Phone | Email | Status"
+                                     prefWidth="1050" />
+                      </columns>
+                    </TableView>
+
+                    <Button text="Refresh Employees"
+                            onAction="#refreshEmployeesOps"
+                            styleClass="primary-button" />
+                  </VBox>
+                </Tab>
+
+                <!-- STAFF ACCOUNTS -->
+                <Tab fx:id="staffAccountsTab" text="Staff Accounts">
+                  <VBox spacing="9">
+                    <padding>
+                      <Insets top="12" right="12" bottom="12" left="12" />
+                    </padding>
+
+                    <Label text="Staff Accounts"
+                           styleClass="section-title" />
+
+                    <TableView fx:id="staffOpsTable" VBox.vgrow="ALWAYS">
+                      <columns>
+                        <TableColumn fx:id="staffOpsCol"
+                                     text="User ID | Username | Role | Status | Employee | Contact"
+                                     prefWidth="1000" />
+                      </columns>
+                    </TableView>
+
+                    <Label text="Create New Staff Account"
+                           styleClass="section-title" />
+
+                    <GridPane hgap="8" vgap="8">
+                      <columnConstraints>
+                        <ColumnConstraints hgrow="ALWAYS" />
+                        <ColumnConstraints hgrow="ALWAYS" />
+                        <ColumnConstraints hgrow="ALWAYS" />
+                      </columnConstraints>
+
+                      <TextField fx:id="staffUsernameField"
+                                 promptText="Username"
+                                 GridPane.rowIndex="0"
+                                 GridPane.columnIndex="0" />
+
+                      <PasswordField fx:id="staffPasswordField"
+                                     promptText="Password (10+ chars)"
+                                     GridPane.rowIndex="0"
+                                     GridPane.columnIndex="1" />
+
+                      <ComboBox fx:id="staffRoleField"
+                                promptText="Staff role"
+                                maxWidth="Infinity"
+                                GridPane.rowIndex="0"
+                                GridPane.columnIndex="2" />
+
+                      <TextField fx:id="staffNameField"
+                                 promptText="Employee name"
+                                 GridPane.rowIndex="1"
+                                 GridPane.columnIndex="0" />
+
+                      <TextField fx:id="staffPhoneField"
+                                 promptText="Phone"
+                                 GridPane.rowIndex="1"
+                                 GridPane.columnIndex="1" />
+
+                      <TextField fx:id="staffEmailField"
+                                 promptText="Email"
+                                 GridPane.rowIndex="1"
+                                 GridPane.columnIndex="2" />
+                    </GridPane>
+
+                    <HBox spacing="8">
+                      <Button text="Create Staff Account"
+                              onAction="#createStaffOps"
+                              styleClass="primary-button" />
+
+                      <Button text="Refresh"
+                              onAction="#refreshStaffOps" />
+                    </HBox>
+
+                    <Label text="Selected Staff Account"
+                           styleClass="section-title" />
+
+                    <HBox spacing="8">
+                      <TextField fx:id="staffIdField"
+                                 promptText="Selected User ID"
+                                 editable="false"
+                                 prefWidth="150" />
+
+                      <ComboBox fx:id="staffStatusField"
+                                promptText="ACTIVE / INACTIVE"
+                                prefWidth="180" />
+
+                      <Button text="Update Status"
+                              onAction="#updateStaffStatus"
+                              styleClass="outline-button" />
+                    </HBox>
+
+                    <Label text="Reset Selected Staff Password"
+                           styleClass="section-title" />
+
+                    <HBox spacing="8">
+                      <PasswordField fx:id="staffResetPasswordField"
+                                     promptText="Enter new password (10+ chars)"
+                                     HBox.hgrow="ALWAYS" />
+
+                      <Button text="Reset Selected Password"
+                              onAction="#resetStaffPasswordOps"
+                              styleClass="primary-button" />
+                    </HBox>
+
+                    <Label text="Select a staff account from the table before updating its status or resetting its password."
+                           wrapText="true"
+                           styleClass="muted" />
+                  </VBox>
+                </Tab>
+
+
+                <!-- REQUESTS -->
+                <Tab fx:id="requestsTab" text="Requests">
+                  <VBox spacing="9">
+                    <padding>
+                      <Insets top="12" right="12" bottom="12" left="12" />
+                    </padding>
+
+                    <Label text="Customer book requests"
+                           styleClass="section-title" />
+
+                    <TableView fx:id="requestsOpsTable" VBox.vgrow="ALWAYS">
+                      <columns>
+                        <TableColumn fx:id="requestIdCol"
+                                     text="Request ID" prefWidth="85" />
+                        <TableColumn fx:id="requestCustomerCol"
+                                     text="Customer" prefWidth="130" />
+                        <TableColumn fx:id="requestTitleCol"
+                                     text="Book Title" prefWidth="160" />
+                        <TableColumn fx:id="requestAuthorCol"
+                                     text="Author" prefWidth="120" />
+                        <TableColumn fx:id="requestQtyCol"
+                                     text="Qty" prefWidth="55" />
+                        <TableColumn fx:id="requestDateCol"
+                                     text="Date" prefWidth="145" />
+                        <TableColumn fx:id="requestStatusCol"
+                                     text="Status" prefWidth="100" />
+                        <TableColumn fx:id="requestStaffNoteCol"
+                                     text="Staff Note" prefWidth="180" />
+                      </columns>
+                    </TableView>
+
+                    <Label text="Update Selected Request"
+                           styleClass="section-title" />
+
+                    <HBox spacing="8" alignment="CENTER_LEFT">
+                      <Label text="Request Status:" />
+                      <ComboBox fx:id="requestStatusField"
+                                promptText="Select status"
+                                prefWidth="170" />
+
+                      <Button text="Update Status"
+                              onAction="#updateCustomerRequestStatus"
+                              styleClass="primary-button" />
+                    </HBox>
+
+                    <HBox spacing="8" alignment="CENTER_LEFT">
+                      <Label text="Staff Note:" />
+                      <TextArea fx:id="requestStaffNoteField"
+                                promptText="Enter staff note..."
+                                prefWidth="450"
+                                prefRowCount="2" />
+
+                      <Button text="Save Note"
+                              onAction="#saveCustomerRequestNote"
+                              styleClass="primary-button" />
+                    </HBox>
+
+                    <HBox spacing="8">
+                      <Button text="Refresh Requests"
+                              onAction="#refreshRequestsOps"
+                              styleClass="primary-button" />
+                    </HBox>
+                  </VBox>
+                </Tab>
+
+
+                <!-- CUSTOMERS -->
+                <Tab fx:id="customersOpsTab" text="Customers">
+                  <VBox spacing="9">
+                    <padding>
+                      <Insets top="12" right="12" bottom="12" left="12" />
+                    </padding>
+
+                    <TableView fx:id="customerOpsTable" VBox.vgrow="ALWAYS">
+                      <columns>
+                        <TableColumn fx:id="customerOpsCol"
+                                     text="Customer ID | Name | Phone | Email | Address"
+                                     prefWidth="1000" />
+                      </columns>
+                    </TableView>
+
+                    <GridPane hgap="8" vgap="8">
+                      <columnConstraints>
+                        <ColumnConstraints hgrow="ALWAYS" />
+                        <ColumnConstraints hgrow="ALWAYS" />
+                      </columnConstraints>
+
+                      <TextField fx:id="customerIdField"
+                                 promptText="Existing Customer ID (for edit/delete)"
+                                 GridPane.rowIndex="0" GridPane.columnIndex="0" />
+
+                      <TextField fx:id="customerNameField"
+                                 promptText="Customer name"
+                                 GridPane.rowIndex="0" GridPane.columnIndex="1" />
+
+                      <TextField fx:id="customerPhoneField"
+                                 promptText="Phone"
+                                 GridPane.rowIndex="1" GridPane.columnIndex="0" />
+
+                      <TextField fx:id="customerEmailField"
+                                 promptText="Email"
+                                 GridPane.rowIndex="1" GridPane.columnIndex="1" />
+
+                      <TextField fx:id="customerAddressField"
+                                 promptText="Address"
+                                 GridPane.rowIndex="2"
+                                 GridPane.columnIndex="0"
+                                 GridPane.columnSpan="2" />
+                    </GridPane>
+
+                    <HBox spacing="8">
+                      <Button text="New Customer" onAction="#newCustomerOps" />
+                      <Button text="Load ID for Edit" onAction="#loadCustomerId" />
+                      <Button text="Save Customer"
+                              onAction="#saveCustomerOps"
+                              styleClass="primary-button" />
+                      <Button text="Delete Customer" onAction="#deleteCustomerOps" />
+                      <Button text="Refresh" onAction="#refreshCustomerOps" />
+                    </HBox>
+                  </VBox>
+                </Tab>
+
+                <!-- SALES AND REFUNDS -->
+                <Tab fx:id="salesRefundsTab" text="Sales / Refunds">
+                  <VBox spacing="9">
+                    <padding>
+                      <Insets top="12" right="12" bottom="12" left="12" />
+                    </padding>
+
+                    <TableView fx:id="salesOpsTable" VBox.vgrow="ALWAYS">
+                      <columns>
+                        <TableColumn fx:id="salesOpsCol"
+                                     text="Sale ID | Invoice | Date | Total | Status | Customer"
+                                     prefWidth="1000" />
+                      </columns>
+                    </TableView>
+
+                    <GridPane hgap="8" vgap="8">
+                      <columnConstraints>
+                        <ColumnConstraints hgrow="ALWAYS" />
+                        <ColumnConstraints hgrow="ALWAYS" />
+                        <ColumnConstraints hgrow="ALWAYS" />
+                      </columnConstraints>
+
+                      <TextField fx:id="refundSaleIdField"
+                                 promptText="Sale ID"
+                                 GridPane.rowIndex="0" GridPane.columnIndex="0" />
+
+                      <TextField fx:id="refundAmountField"
+                                 promptText="Refund amount (LKR)"
+                                 GridPane.rowIndex="0" GridPane.columnIndex="1" />
+
+                      <TextField fx:id="refundReasonField"
+                                 promptText="Refund reason"
+                                 GridPane.rowIndex="0" GridPane.columnIndex="2" />
+
+                      <TextField fx:id="refundProductIdField"
+                                 promptText="Returned product ID (optional)"
+                                 GridPane.rowIndex="1" GridPane.columnIndex="0" />
+
+                      <TextField fx:id="refundQtyField"
+                                 promptText="Returned quantity (optional)"
+                                 GridPane.rowIndex="1" GridPane.columnIndex="1" />
+                    </GridPane>
+
+                    <HBox spacing="8">
+                      <Button text="Refresh Sales" onAction="#refreshSalesOps" />
+                      <Button text="Process Refund"
+                              onAction="#refundSaleOps"
+                              styleClass="primary-button" />
+                    </HBox>
+
+                    <Label text="Cash on Delivery order handling"
+                           styleClass="section-title" />
+
+                    <HBox spacing="8">
+                      <TextField fx:id="codSaleIdField" promptText="COD Sale ID" />
+                      <TextField fx:id="codCancelReasonField"
+                                 promptText="Cancellation reason (required)"
+                                 HBox.hgrow="ALWAYS" />
+                      <Button text="Confirm Cash Collected"
+                              onAction="#collectCodCash"
+                              styleClass="primary-button" />
+                      <Button text="Cancel COD &amp; Restore Stock"
+                              onAction="#cancelCodOrder"
+                              styleClass="outline-button" />
+                    </HBox>
+
+                    <Label text="Order fulfilment / delivery tracking"
+                           styleClass="section-title" />
+
+                    <HBox spacing="8">
+                      <TextField fx:id="deliverySaleIdField" promptText="Order ID" />
+                      <ComboBox fx:id="deliveryStatusBox"
+                                promptText="Next delivery status"
+                                prefWidth="220" />
+                      <TextField fx:id="deliveryNoteField"
+                                 promptText="Dispatch / tracking note"
+                                 HBox.hgrow="ALWAYS" />
+                      <Button text="Update Delivery"
+                              onAction="#updateDeliveryStatusOps"
+                              styleClass="primary-button" />
+                    </HBox>
+                  </VBox>
+                </Tab>
+
+                <!-- PURCHASE ORDERS -->
+                <Tab fx:id="purchaseOrdersTab" text="Purchase Orders">
+                  <VBox spacing="9">
+                    <padding>
+                      <Insets top="12" right="12" bottom="12" left="12" />
+                    </padding>
+
+                    <TableView fx:id="purchaseOpsTable" VBox.vgrow="ALWAYS">
+                      <columns>
+                        <TableColumn fx:id="purchaseOpsCol"
+                                     text="PO ID | PO Number | Supplier | Date | Total | Status / Lines"
+                                     prefWidth="1000" />
+                      </columns>
+                    </TableView>
+
+                    <HBox spacing="8">
+                      <TextField fx:id="poSupplierIdField" promptText="Supplier ID" />
+                      <TextField fx:id="poNotesField" promptText="Notes" HBox.hgrow="ALWAYS" />
+                      <Button text="Create Multi-line Draft PO"
+                              onAction="#createPurchaseOps"
+                              styleClass="primary-button" />
+                    </HBox>
+
+                    <Label text="Purchase lines (one per line: ProductID, Quantity, UnitCost)" />
+
+                    <TextArea fx:id="poLinesField"
+                              promptText="Example:&#10;12, 10, 125.00&#10;18, 5, 240.00"
+                              prefRowCount="3"
+                              wrapText="false" />
+
+                    <HBox spacing="8">
+                      <TextField fx:id="poIdField" promptText="Purchase Order ID" />
+                      <Button text="Refresh" onAction="#refreshPurchaseOps" />
+                      <Button text="Load Lines" onAction="#loadPurchaseLinesOps" />
+                      <Button text="Approve Draft"
+                              onAction="#approvePurchaseOps"
+                              styleClass="primary-button" />
+                    </HBox>
+
+                    <HBox spacing="8">
+                      <TextField fx:id="poLineIdField" promptText="PO Detail Line ID" />
+                      <TextField fx:id="receiveQtyField" promptText="Received quantity" />
+                      <Button text="Receive Stock"
+                              onAction="#receivePurchaseOps"
+                              styleClass="primary-button" />
+                    </HBox>
+                  </VBox>
+                </Tab>
+
+                <!-- EXPENSES AND PROFIT -->
+                <Tab fx:id="expensesProfitTab" text="Expenses / Profit">
+                  <VBox spacing="9">
+                    <padding>
+                      <Insets top="12" right="12" bottom="12" left="12" />
+                    </padding>
+
+                    <TableView fx:id="financeOpsTable" VBox.vgrow="ALWAYS">
+                      <columns>
+                        <TableColumn fx:id="financeOpsCol"
+                                     text="Expense ID | Date | Category | Description | Amount"
+                                     prefWidth="1000" />
+                      </columns>
+                    </TableView>
+
+                    <GridPane hgap="8" vgap="8">
+                      <columnConstraints>
+                        <ColumnConstraints hgrow="ALWAYS" />
+                        <ColumnConstraints hgrow="ALWAYS" />
+                        <ColumnConstraints hgrow="ALWAYS" />
+                        <ColumnConstraints hgrow="ALWAYS" />
+                      </columnConstraints>
+
+                      <DatePicker fx:id="expenseDateField"
+                                  GridPane.rowIndex="0" GridPane.columnIndex="0" />
+
+                      <TextField fx:id="expenseCategoryField"
+                                 promptText="Category"
+                                 GridPane.rowIndex="0" GridPane.columnIndex="1" />
+
+                      <TextField fx:id="expenseDescriptionField"
+                                 promptText="Description"
+                                 GridPane.rowIndex="0" GridPane.columnIndex="2" />
+
+                      <TextField fx:id="expenseAmountField"
+                                 promptText="Amount LKR"
+                                 GridPane.rowIndex="0" GridPane.columnIndex="3" />
+                    </GridPane>
+
+                    <HBox spacing="8">
+                      <Button text="Record Expense"
+                              onAction="#recordExpenseOps"
+                              styleClass="primary-button" />
+
+                      <DatePicker fx:id="financeFromField"
+                                  promptText="From Date" />
+
+                      <DatePicker fx:id="financeToField"
+                                  promptText="To Date" />
+
+                      <Button text="Load Expenses &amp; Profit"
+                              onAction="#refreshFinanceOps" />
+
+                      <!-- JASPER REPORTS PDF BUTTON -->
+                      <Button text="Generate Sales Report PDF"
+                              onAction="#generateSalesReport"
+                              styleClass="primary-button" />
+                    </HBox>
+                  </VBox>
+                </Tab>
+
+                <!-- AUDIT / RECONCILIATION / BACKUP -->
+                <Tab fx:id="auditReconciliationTab"
+                     text="Audit / Reconciliation / Backup">
+
+                  <VBox spacing="9">
+                    <padding>
+                      <Insets top="12" right="12" bottom="12" left="12" />
+                    </padding>
+
+                    <TableView fx:id="auditOpsTable" VBox.vgrow="ALWAYS">
+                      <columns>
+                        <TableColumn fx:id="auditOpsCol"
+                                     text="Audit / Reconciliation details"
+                                     prefWidth="1000" />
+                      </columns>
+                    </TableView>
+
+                    <HBox spacing="8">
+                      <Button text="Load Audit Logs" onAction="#refreshAuditOps" />
+                      <Button text="Payment Reconciliation"
+                              onAction="#refreshReconciliationOps" />
+                      <Button text="Create Database Backup"
+                              onAction="#backupDatabaseOps"
+                              styleClass="primary-button" />
+                      <TextField fx:id="backupRestorePathField"
+                                 promptText="Backup .sql file path"
+                                 prefWidth="230" />
+                      <TextField fx:id="backupRestoreDatabaseField"
+                                 promptText="dumindu_bookshop_test_..."
+                                 prefWidth="230" />
+                      <Button text="Restore to Test DB"
+                              onAction="#restoreDatabaseOps" />
+                    </HBox>
+                  </VBox>
+                </Tab>
+
+              </tabs>
+            </TabPane>
+          </Tab>
+
+        </tabs>
+      </TabPane>
+
+      <Label fx:id="messageLabel"
+             text="Ready"
+             styleClass="muted"
+             wrapText="true" />
+
+      <Label fx:id="operationsMessageLabel"
+             text="Operations workspace ready"
+             styleClass="muted"
+             wrapText="true" />
+    </VBox>
+  </center>
+</BorderPane>

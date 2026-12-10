@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/25"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="lk.dumindu.bookshop.controller.ProductManagementController"
+            styleClass="page"
+            prefWidth="1280" prefHeight="800">
+
+    <stylesheets>
+        <URL value="@../css/theme.css"/>
+    </stylesheets>
+
+    <top>
+        <VBox spacing="8" styleClass="topbar">
+            <padding>
+                <Insets top="16" right="24" bottom="16" left="24"/>
+            </padding>
+            <Label text="DUMINDU BOOKSHOP" styleClass="brand-small"/>
+            <Label text="PRODUCT MANAGEMENT" styleClass="section-title"/>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="14">
+            <padding>
+                <Insets top="18" right="24" bottom="18" left="24"/>
+            </padding>
+
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <VBox spacing="3">
+                    <Label text="Products" styleClass="dashboard-title"/>
+                    <Label text="Manage books, stationery and other shop items"
+                           styleClass="dashboard-subtitle"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Refresh" onAction="#refreshProducts"
+                        styleClass="outline-button"/>
+            </HBox>
+
+            <HBox spacing="10" styleClass="dashboard-stats">
+                <VBox styleClass="dashboard-stat-card" HBox.hgrow="ALWAYS">
+                    <Label text="Total Products"/>
+                    <Label fx:id="totalProductsLabel" text="—" styleClass="card-title"/>
+                </VBox>
+                <VBox styleClass="dashboard-stat-card" HBox.hgrow="ALWAYS">
+                    <Label text="Low Stock"/>
+                    <Label fx:id="lowStockLabel" text="—" styleClass="card-title"/>
+                </VBox>
+            </HBox>
+
+            <TableView fx:id="productTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="skuCol" text="SKU" prefWidth="105"/>
+                    <TableColumn fx:id="nameCol" text="Product" prefWidth="220"/>
+                    <TableColumn fx:id="descriptionCol" text="Description" prefWidth="250"/>
+                    <TableColumn fx:id="categoryCol" text="Category" prefWidth="145"/>
+                    <TableColumn fx:id="priceCol" text="Selling Price (LKR)" prefWidth="135"/>
+                    <TableColumn fx:id="costCol" text="Cost (LKR)" prefWidth="115"/>
+                    <TableColumn fx:id="qtyCol" text="Stock" prefWidth="80"/>
+                    <TableColumn fx:id="reorderCol" text="Reorder Level" prefWidth="105"/>
+                    <TableColumn fx:id="statusCol" text="Status" prefWidth="95"/>
+                </columns>
+            </TableView>
+
+            <VBox spacing="9" styleClass="form-panel">
+                <padding>
+                    <Insets top="14" right="16" bottom="14" left="16"/>
+                </padding>
+
+                <HBox spacing="8">
+                    <TextField fx:id="productSearch"
+                               promptText="Search by SKU or product name"
+                               HBox.hgrow="ALWAYS"/>
+                    <Button text="Search" onAction="#searchProducts"
+                            styleClass="outline-button"/>
+                    <Button text="Clear Search" onAction="#clearSearch"
+                            styleClass="outline-button"/>
+                    <Button text="New Product" onAction="#newProduct"
+                            styleClass="outline-button"/>
+                </HBox>
+
+                <GridPane hgap="10" vgap="8">
+                    <columnConstraints>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                    </columnConstraints>
+
+                    <Label text="SKU" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <Label text="Product Name" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                    <Label text="Category" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                    <Label text="Status" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+                    <TextField fx:id="skuField" promptText="SKU"
+                               GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <TextField fx:id="productNameField" promptText="Product name"
+                               GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                    <ComboBox fx:id="productCategory" promptText="Select category"
+                              maxWidth="Infinity"
+                              GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+                    <ComboBox fx:id="productStatus" maxWidth="Infinity"
+                              GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+
+                    <Label text="Selling Price (LKR)" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                    <Label text="Cost Price (LKR)" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                    <Label text="Quantity" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+                    <Label text="Reorder Level" GridPane.rowIndex="2" GridPane.columnIndex="3"/>
+
+                    <TextField fx:id="priceField" promptText="0.00"
+                               GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                    <TextField fx:id="costField" promptText="0.00"
+                               GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                    <TextField fx:id="qtyField" promptText="0"
+                               GridPane.rowIndex="3" GridPane.columnIndex="2"/>
+                    <TextField fx:id="reorderField" promptText="5"
+                               GridPane.rowIndex="3" GridPane.columnIndex="3"/>
+                </GridPane>
+
+                <TextArea fx:id="productDescription" promptText="Product description"
+                          prefRowCount="2" wrapText="true"/>
+
+                <HBox alignment="CENTER_LEFT" spacing="8">
+                    <Button text="Save Product" onAction="#saveProduct"
+                            styleClass="primary-button"/>
+                    <Button text="Deactivate Selected" onAction="#deactivateProduct"
+                            styleClass="outline-button"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="messageLabel" text="Ready" styleClass="muted"
+                           wrapText="true"/>
+                </HBox>
+            </VBox>
+        </VBox>
+    </center>
+</BorderPane>

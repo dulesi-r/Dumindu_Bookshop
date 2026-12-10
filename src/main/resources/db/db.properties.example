@@ -1,0 +1,18 @@
+
+# Example configuration only. Set real credentials in db.properties.
+db.url=jdbc:mysql://localhost:3306/dumindu_bookshop?serverTimezone=Asia/Colombo&useUnicode=true&characterEncoding=UTF-8
+db.username=YOUR_DB_USERNAME
+db.password=YOUR_DB_PASSWORD
+
+# Optional backup account
+backup.db.username=YOUR_BACKUP_DB_USERNAME
+backup.db.password=YOUR_BACKUP_DB_PASSWORD
+
+db.host=localhost
+db.port=3306
+
+# Receipt output defaults
+receipt.paper.width.mm=58
+receipt.printer.name=
+receipt.thermal.dpi=203
+receipt.thermal.dots=384

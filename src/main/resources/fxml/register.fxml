@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<StackPane xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.dumindu.bookshop.controller.RegisterController" styleClass="page" prefWidth="1280" prefHeight="800">
+    <stylesheets><URL value="@../css/theme.css"/></stylesheets>
+    <VBox alignment="CENTER" spacing="13" maxWidth="480" styleClass="login-card">
+        <Label text="Create Your Account" styleClass="card-title"/>
+        <Label text="Join Dumindu Bookshop" styleClass="muted"/>
+        <TextField fx:id="nameField" promptText="Full name" styleClass="field"/>
+        <TextField fx:id="emailField" promptText="Email address" styleClass="field"/>
+        <TextField fx:id="phoneField" promptText="Phone number (optional)" styleClass="field"/>
+        <PasswordField fx:id="passwordField" promptText="Password (minimum 8 characters)" styleClass="field"/>
+        <PasswordField fx:id="confirmField" promptText="Confirm password" styleClass="field"/>
+        <Label fx:id="messageLabel" styleClass="error" wrapText="true"/>
+        <Button text="CREATE ACCOUNT" onAction="#handleRegister" styleClass="primary-button" maxWidth="Infinity"/>
+        <Button text="Back to Login" onAction="#backToLogin" styleClass="outline-button" maxWidth="Infinity"/>
+    </VBox>
+</StackPane>

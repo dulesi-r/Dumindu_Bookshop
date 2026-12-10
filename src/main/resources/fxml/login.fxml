@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<StackPane fx:id="root" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.dumindu.bookshop.controller.LoginController" styleClass="page-root">
+    <stylesheets><URL value="@../css/theme.css"/></stylesheets>
+    <BorderPane maxWidth="1600" maxHeight="950" prefWidth="1280" prefHeight="800" styleClass="login-shell">
+        <top>
+            <HBox alignment="CENTER_LEFT" styleClass="topbar" spacing="12">
+                <padding><Insets top="14" right="28" bottom="14" left="28"/></padding>
+                <Label text="📖" styleClass="brand-icon"/>
+                <Label text="Dumindu Bookshop" styleClass="brand-small"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="⌂  Back to Home" onAction="#backToHome" styleClass="top-link"/>
+            </HBox>
+        </top>
+        <center>
+            <HBox alignment="CENTER" spacing="0">
+                <VBox alignment="CENTER" spacing="18" HBox.hgrow="ALWAYS" styleClass="login-brand-panel">
+                    <padding><Insets top="45" right="42" bottom="45" left="42"/></padding>
+                    <Label text="✦" styleClass="gold-star"/>
+                    <Label text="📖" styleClass="large-book-icon"/>
+                    <Label text="DUMINDU" styleClass="brand-display"/>
+                    <Label text="—  BOOKSHOP  —" styleClass="brand-subtitle"/>
+                    <Label text="Your Knowledge Partner" styleClass="script-tagline"/>
+                    <Region VBox.vgrow="ALWAYS"/>
+                    <Label text="“Discover a world of books, explore new ideas,\nand make your reading journey more meaningful.”" wrapText="true" textAlignment="CENTER" styleClass="brand-quote"/>
+                    <Label text="BOOKS  •  STATIONERY  •  OFFICE  •  ART" styleClass="brand-categories"/>
+                </VBox>
+                <StackPane HBox.hgrow="ALWAYS" styleClass="login-form-side">
+                    <VBox maxWidth="440" alignment="CENTER" spacing="16" styleClass="login-card">
+                        <padding><Insets top="30" right="34" bottom="30" left="34"/></padding>
+                        <Label text="📖" styleClass="card-book-icon"/>
+                        <Label text="Welcome Back!" styleClass="card-title"/>
+                        <Label text="Sign in to continue to Dumindu Bookshop" wrapText="true" styleClass="card-subtitle"/>
+                        <ComboBox fx:id="accountType" maxWidth="Infinity" promptText="Choose account type" styleClass="field"/>
+                        <TextField fx:id="usernameField" promptText="Username or Email" maxWidth="Infinity" styleClass="field"/>
+                        <PasswordField fx:id="passwordField" promptText="Password" maxWidth="Infinity" styleClass="field" onAction="#handleLogin"/>
+                        <HBox alignment="CENTER_LEFT">
+                            <CheckBox fx:id="rememberMe" text="Remember Me"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Hyperlink text="Forgot Password?" onAction="#forgotPassword" styleClass="forgot-link"/>
+                        </HBox>
+                        <Label fx:id="messageLabel" wrapText="true" maxWidth="Infinity" styleClass="error"/>
+                        <Button text="⇥   Login" onAction="#handleLogin" maxWidth="Infinity" styleClass="primary-button"/>
+                        <HBox alignment="CENTER" spacing="10">
+                            <Region styleClass="separator" HBox.hgrow="ALWAYS"/>
+                            <Label text="or" styleClass="muted"/>
+                            <Region styleClass="separator" HBox.hgrow="ALWAYS"/>
+                        </HBox>
+                        <Button text="♙   Create New Account" onAction="#openRegister" maxWidth="Infinity" styleClass="outline-button"/>
+                    </VBox>
+                </StackPane>
+            </HBox>
+        </center>
+        <bottom>
+            <HBox alignment="CENTER" spacing="24" styleClass="login-footer">
+                <Label text="📚  Wide Collection of Books"/>
+                <Label text="🚚  Fast &amp; Reliable Delivery"/>
+                <Label text="✓  Secure Payments"/>
+                <Label text="☏  Customer Support"/>
+            </HBox>
+        </bottom>
+    </BorderPane>
+</StackPane>
