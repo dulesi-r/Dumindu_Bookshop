@@ -533,7 +533,7 @@ public final class OperationsDAO {
 
         return query(
                 "SELECT r.request_id,c.name,r.requested_title,COALESCE(r.requested_author,'')," +
-                        "r.qty,r.request_date,r.status,COALESCE(r.staff_note,'') " +
+                        "r.qty,r.request_date,r.status,COALESCE(r.staff_note,'') AS staff_note " +
                         "FROM customer_requests r JOIN customers c ON c.cust_id=r.cust_id " +
                         "ORDER BY r.request_date DESC LIMIT 500",
                 r -> new Row("#" + r.getInt(1) + " | " + r.getString(2) + " | " +
@@ -548,19 +548,19 @@ public final class OperationsDAO {
         PermissionService.require(PermissionService.Permission.REQUESTS_READ);
 
         String sql = """
-                SELECT r.request_id,
-                       c.name,
-                       r.requested_title,
-                       COALESCE(r.requested_author,''),
-                       r.qty,
-                       r.request_date,
-                       r.status,
-                       COALESCE(r.staff_note,'')
-                FROM customer_requests r
-                JOIN customers c ON c.cust_id = r.cust_id
-                ORDER BY r.request_date DESC
-                LIMIT 500
-                """;
+        SELECT r.request_id,
+               c.name,
+               r.requested_title,
+               COALESCE(r.requested_author,''),
+               r.qty,
+               r.request_date,
+               r.status,
+               COALESCE(r.staff_note,'') AS staff_note
+        FROM customer_requests r
+        JOIN customers c ON c.cust_id = r.cust_id
+        ORDER BY r.request_date DESC
+        LIMIT 500
+        """;
 
         List<RequestRow> rows = new ArrayList<>();
 
@@ -1028,6 +1028,33 @@ public final class OperationsDAO {
         );
     }
 
+
+    public List<Row> purchaseLines(String poNumber) throws SQLException {
+
+        PermissionService.require(PermissionService.Permission.PURCHASES_WRITE);
+
+        if (poNumber == null || poNumber.isBlank()) {
+            throw new IllegalArgumentException("Select a purchase order first.");
+        }
+
+        String sql =
+                "SELECT d.po_detail_id,p.sku,p.name,d.qty,d.received_qty,d.unit_cost " +
+                        "FROM purchase_order_details d " +
+                        "JOIN products p ON p.product_id=d.product_id " +
+                        "JOIN purchase_orders o ON o.po_id=d.po_id " +
+                        "WHERE o.po_number=? " +
+                        "ORDER BY d.po_detail_id";
+
+        return query(
+                sql,
+                p -> p.setString(1, poNumber.trim()),
+                r -> new Row("Line #" + r.getInt(1) + " | " + r.getString(2) + " | " +
+                        r.getString(3) + " | ordered " + r.getInt(4) + " | received " +
+                        r.getInt(5) + " | cost LKR " + r.getBigDecimal(6))
+        );
+    }
+
+
     // =========================================================
     // EXPENSES
     // =========================================================
@@ -1277,6 +1304,65 @@ public final class OperationsDAO {
             p.executeUpdate();
         }
     }
+
+
+
+    public int submitCustomerRequest(
+            String title,
+            String author,
+            int qty
+    ) throws SQLException {
+
+        Session session = Session.current();
+
+        if (session == null || !session.isCustomer()) {
+            throw new SecurityException("Customer login required.");
+        }
+
+        if (title == null || title.isBlank() || title.trim().length() > 180) {
+            throw new IllegalArgumentException("Enter a valid book title.");
+        }
+
+        if (author != null && author.trim().length() > 120) {
+            throw new IllegalArgumentException("Author name is too long.");
+        }
+
+        if (qty < 1) {
+            throw new IllegalArgumentException("Quantity must be at least 1.");
+        }
+
+        String sql = """
+        INSERT INTO customer_requests
+            (cust_id, requested_title, requested_author, qty)
+        SELECT cust_id, ?, ?, ?
+        FROM customers
+        WHERE customer_account_id = ?
+        """;
+
+        try (Connection c = DBConnection.getConnection();
+             PreparedStatement ps = c.prepareStatement(
+                     sql, Statement.RETURN_GENERATED_KEYS)) {
+
+            ps.setString(1, title.trim());
+            ps.setString(2, blank(author));
+            ps.setInt(3, qty);
+            ps.setInt(4, session.id());
+
+            if (ps.executeUpdate() != 1) {
+                throw new SQLException("Customer profile not found.");
+            }
+
+            try (ResultSet keys = ps.getGeneratedKeys()) {
+                if (keys.next()) {
+                    return keys.getInt(1);
+                }
+            }
+
+            throw new SQLException("Could not retrieve request ID.");
+        }
+    }
+
+
 
     private String blank(String value) {
         return value == null || value.isBlank() ? null : value.trim();

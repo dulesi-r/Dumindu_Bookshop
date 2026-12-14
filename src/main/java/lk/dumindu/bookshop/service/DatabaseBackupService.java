@@ -172,6 +172,7 @@ public class DatabaseBackupService {
                 "--quick",
                 "--hex-blob",
                 "--no-tablespaces",
+                "--masking_policies=0",
                 "--set-gtid-purged=OFF",
                 "--routines",
                 "--triggers",

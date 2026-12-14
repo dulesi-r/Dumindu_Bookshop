@@ -27,17 +27,25 @@
     <field name="customerName" class="java.lang.String"/>
     <field name="totalAmount" class="java.math.BigDecimal"/>
     <field name="status" class="java.lang.String"/>
+
     <variable name="TOTAL_SALES"
               class="java.math.BigDecimal"
               calculation="Sum">
-        <variableExpression><![CDATA[$F{totalAmount}]]></variableExpression>
+        <variableExpression><![CDATA[
+        "PAID".equalsIgnoreCase($F{status})
+            ? $F{totalAmount}
+            : java.math.BigDecimal.ZERO
+    ]]></variableExpression>
     </variable>
 
     <variable name="SALES_COUNT"
               class="java.lang.Integer"
-              calculation="Count">
-        <variableExpression><![CDATA[$F{invoiceNo}]]></variableExpression>
+              calculation="Sum">
+        <variableExpression><![CDATA[
+        "PAID".equalsIgnoreCase($F{status}) ? 1 : 0
+    ]]></variableExpression>
     </variable>
+
 
     <title>
         <band height="85">

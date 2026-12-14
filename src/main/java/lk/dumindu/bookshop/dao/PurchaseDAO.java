@@ -18,6 +18,37 @@ public class PurchaseDAO {
   }catch(Exception e){c.rollback();if(e instanceof SQLException x)throw x;if(e instanceof RuntimeException x)throw x;throw new SQLException(e);}finally{c.setAutoCommit(true);}}
  }
  public record PurchaseLine(int productId,int quantity,java.math.BigDecimal unitCost){}
+
+ public void approve(String poNumber) throws SQLException {
+
+  PermissionService.require(PermissionService.Permission.PURCHASES_APPROVE);
+
+  if (poNumber == null || poNumber.isBlank()) {
+   throw new IllegalArgumentException("Select a valid purchase order.");
+  }
+
+  int poId;
+
+  String sql = "SELECT po_id FROM purchase_orders WHERE po_number = ?";
+
+  try (Connection c = DBConnection.getConnection();
+       PreparedStatement p = c.prepareStatement(sql)) {
+
+   p.setString(1, poNumber.trim());
+
+   try (ResultSet r = p.executeQuery()) {
+
+    if (!r.next()) {
+     throw new SQLException("Purchase order not found: " + poNumber);
+    }
+
+    poId = r.getInt("po_id");
+   }
+  }
+
+  approve(poId);
+ }
+
  public void approve(int poId)throws SQLException{
   PermissionService.require(PermissionService.Permission.PURCHASES_APPROVE);
   try(Connection c=DBConnection.getConnection()){

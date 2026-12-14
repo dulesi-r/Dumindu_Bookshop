@@ -839,7 +839,8 @@
 
                     <HBox spacing="8">
                       <Button text="Refresh Sales" onAction="#refreshSalesOps" />
-                      <Button text="Process Refund"
+                      <Button fx:id="processRefundButton"
+                              text="Process Refund"
                               onAction="#refundSaleOps"
                               styleClass="primary-button" />
                     </HBox>
@@ -1009,7 +1010,8 @@
                       <Button text="Load Audit Logs" onAction="#refreshAuditOps" />
                       <Button text="Payment Reconciliation"
                               onAction="#refreshReconciliationOps" />
-                      <Button text="Create Database Backup"
+                      <Button fx:id="backupButton"
+                              text="Create Database Backup"
                               onAction="#backupDatabaseOps"
                               styleClass="primary-button" />
                       <TextField fx:id="backupRestorePathField"
@@ -1018,7 +1020,8 @@
                       <TextField fx:id="backupRestoreDatabaseField"
                                  promptText="dumindu_bookshop_test_..."
                                  prefWidth="230" />
-                      <Button text="Restore to Test DB"
+                      <Button fx:id="restoreButton"
+                              text="Restore to Test DB"
                               onAction="#restoreDatabaseOps" />
                     </HBox>
                   </VBox>

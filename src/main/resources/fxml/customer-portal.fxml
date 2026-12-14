@@ -196,11 +196,29 @@
 
                                             <Label text="Your selected products"
                                                    styleClass="portal-muted"/>
-
                                             <ListView fx:id="cartList"
                                                       prefHeight="120"
                                                       minHeight="90"
                                                       styleClass="portal-cart-list"/>
+
+                                            <HBox spacing="10" alignment="CENTER_RIGHT">
+                                                <Label text="Change Quantity:"
+                                                       styleClass="portal-field-heading"/>
+
+                                                <Button text="−"
+                                                        onAction="#decreaseCartQuantity"
+                                                        styleClass="outline-button"
+                                                        prefWidth="45"/>
+
+                                                <Button text="+"
+                                                        onAction="#increaseCartQuantity"
+                                                        styleClass="primary-button"
+                                                        prefWidth="45"/>
+                                            </HBox>
+
+                                            <Label text="Select a cart item before changing quantity."
+                                                   wrapText="true"
+                                                   styleClass="portal-muted"/>
 
                                             <Separator/>
 
@@ -274,6 +292,46 @@
 
                                         </VBox>
 
+                                        <!-- REQUEST A BOOK -->
+                                        <VBox spacing="12"
+                                              styleClass="portal-card">
+
+                                            <Label text="📚  Request a Book"
+                                                   styleClass="portal-section-heading"/>
+
+                                            <Label text="Can't find your book? Send us a request."
+                                                   wrapText="true"
+                                                   styleClass="portal-muted"/>
+
+                                            <Label text="Book Title"
+                                                   styleClass="portal-field-heading"/>
+
+                                            <TextField fx:id="requestTitleField"
+                                                       promptText="Enter book title"
+                                                       styleClass="portal-search-field"/>
+
+                                            <Label text="Author (Optional)"
+                                                   styleClass="portal-field-heading"/>
+
+                                            <TextField fx:id="requestAuthorField"
+                                                       promptText="Enter author name"
+                                                       styleClass="portal-search-field"/>
+
+                                            <Label text="Quantity"
+                                                   styleClass="portal-field-heading"/>
+
+                                            <TextField fx:id="requestQtyField"
+                                                       text="1"
+                                                       promptText="Quantity"
+                                                       styleClass="portal-search-field"/>
+
+                                            <Button text="Submit Book Request"
+                                                    onAction="#submitBookRequest"
+                                                    maxWidth="Infinity"
+                                                    styleClass="primary-button"/>
+
+                                        </VBox>
+
                                     </VBox>
                                 </content>
                             </ScrollPane>
@@ -284,12 +342,15 @@
                     <!-- STATUS -->
                     <HBox alignment="CENTER_LEFT"
                           styleClass="portal-status-bar">
+
                         <Label text="●"
                                styleClass="portal-status-dot"/>
+
                         <Label fx:id="statusLabel"
                                text="Welcome to Dumindu Bookshop."
                                wrapText="true"
                                styleClass="portal-status-text"/>
+
                     </HBox>
 
                 </VBox>
@@ -301,11 +362,14 @@
     <bottom>
         <HBox alignment="CENTER"
               styleClass="portal-footer">
+
             <padding>
                 <Insets top="12" right="20" bottom="12" left="20"/>
             </padding>
+
             <Label text="DUMINDU BOOKSHOP  •  Discover  •  Learn  •  Create"
                    styleClass="portal-footer-text"/>
+
         </HBox>
     </bottom>
 

@@ -1,4 +1,3 @@
-
 package lk.dumindu.bookshop.controller;
 
 import javafx.collections.FXCollections;
@@ -75,10 +74,14 @@ public class StaffDashboardController {
 
     @FXML private TableView<OperationsDAO.Row> staffOpsTable,salesOpsTable,purchaseOpsTable,financeOpsTable,auditOpsTable,employeesOpsTable;
     @FXML private TableView<OperationsDAO.RequestRow> requestsOpsTable;
+    @FXML private ComboBox<String> requestStatusField;
     @FXML private TableView<OperationsDAO.CustomerRow> customerOpsTable;
 
     @FXML private TableColumn<OperationsDAO.Row,String> staffOpsCol,salesOpsCol,purchaseOpsCol,financeOpsCol,auditOpsCol,employeesOpsCol;
-    @FXML private TableColumn<OperationsDAO.RequestRow,String> requestsOpsCol;
+    @FXML private TableColumn<OperationsDAO.RequestRow, String>
+            requestIdCol, requestCustomerCol, requestTitleCol,
+            requestAuthorCol, requestQtyCol, requestDateCol,
+            requestStatusCol, requestStaffNoteCol;
     @FXML private TableColumn<OperationsDAO.CustomerRow,String> customerOpsCol;
 
     @FXML private TextField staffUsernameField,staffPasswordField,staffNameField,staffPhoneField,staffEmailField,staffIdField;
@@ -97,6 +100,12 @@ public class StaffDashboardController {
     @FXML private DatePicker expenseDateField,financeFromField,financeToField;
 
     @FXML private Label operationsMessageLabel;
+
+    @FXML private Button processRefundButton;
+
+    @FXML private Button backupButton;
+
+    @FXML private Button restoreButton;
 
     private final OperationsDAO operationsDAO = new OperationsDAO();
 
@@ -352,8 +361,11 @@ public class StaffDashboardController {
                 });
     }
 
+
     private void configureRoleAccess() {
-        boolean products = PermissionService.allowed(PermissionService.Permission.PRODUCTS_READ);
+
+        boolean products = PermissionService.allowed(
+                PermissionService.Permission.PRODUCTS_READ);
 
         boolean categories =
                 Session.current().staffRole() == lk.dumindu.bookshop.model.StaffRole.MANAGER ||
@@ -363,8 +375,11 @@ public class StaffDashboardController {
                 PermissionService.allowed(PermissionService.Permission.STOCK_WRITE) ||
                         PermissionService.allowed(PermissionService.Permission.PRODUCTS_WRITE);
 
-        boolean suppliers = PermissionService.allowed(PermissionService.Permission.SUPPLIERS_READ);
-        boolean purchases = PermissionService.allowed(PermissionService.Permission.PURCHASES_WRITE);
+        boolean suppliers = PermissionService.allowed(
+                PermissionService.Permission.SUPPLIERS_READ);
+
+        boolean purchases = PermissionService.allowed(
+                PermissionService.Permission.PURCHASES_WRITE);
 
         boolean sales =
                 PermissionService.allowed(PermissionService.Permission.SALES_READ) ||
@@ -374,40 +389,103 @@ public class StaffDashboardController {
                 PermissionService.allowed(PermissionService.Permission.COD_ORDERS) ||
                         PermissionService.allowed(PermissionService.Permission.REPORTS_READ);
 
-        boolean customers = PermissionService.allowed(PermissionService.Permission.CUSTOMERS_READ);
-        boolean admin = PermissionService.allowed(PermissionService.Permission.USERS_WRITE);
-        boolean reports = PermissionService.allowed(PermissionService.Permission.REPORTS_READ);
+        boolean customers = PermissionService.allowed(
+                PermissionService.Permission.CUSTOMERS_READ);
 
-        setNav(navDashboard,PermissionService.allowed(PermissionService.Permission.DASHBOARD));
-        setNav(navProducts,products);
-        setNav(navCategories,categories);
-        setNav(navStock,stock);
-        setNav(navSuppliers,suppliers);
-        setNav(navPurchases,purchases);
-        setNav(navSales,sales);
-        setNav(navPayments,payments);
-        setNav(navCustomers,customers);
-        setNav(navRequests,admin);
-        setNav(navEmployees,admin);
-        setNav(navReports,reports);
-        setNav(navUsers,admin);
+        boolean admin = PermissionService.allowed(
+                PermissionService.Permission.USERS_WRITE);
+
+        boolean reports = PermissionService.allowed(
+                PermissionService.Permission.REPORTS_READ);
+
+        // Additional permissions
+        boolean canRefund = PermissionService.allowed(
+                PermissionService.Permission.REFUNDS);
+
+        boolean canManageDatabase = PermissionService.allowed(
+                PermissionService.Permission.SETTINGS);
+
+        setNav(navDashboard,
+                PermissionService.allowed(PermissionService.Permission.DASHBOARD));
+
+        setNav(navProducts, products);
+        setNav(navCategories, categories);
+        setNav(navStock, stock);
+        setNav(navSuppliers, suppliers);
+        setNav(navPurchases, purchases);
+        setNav(navSales, sales);
+        setNav(navPayments, payments);
+        setNav(navCustomers, customers);
+        setNav(navRequests, admin);
+        setNav(navEmployees, admin);
+        setNav(navReports, reports);
+        setNav(navUsers, admin);
 
         productsTab.setDisable(!products);
-        posTab.setDisable(!PermissionService.allowed(PermissionService.Permission.POS_SELL));
+
+        posTab.setDisable(
+                !PermissionService.allowed(PermissionService.Permission.POS_SELL));
+
         categoriesTab.setDisable(!categories);
         suppliersTab.setDisable(!suppliers);
 
-        if (operationsTab != null)
-            operationsTab.setDisable(!(admin || customers || sales || purchases || reports));
+        if (operationsTab != null) {
+            operationsTab.setDisable(
+                    !(admin || customers || sales || purchases || reports));
+        }
 
         if (staffAccountsTab != null) staffAccountsTab.setDisable(!admin);
-        if (employeesTab != null) employeesTab.setDisable(!PermissionService.allowed(PermissionService.Permission.EMPLOYEES_READ));
-        if (requestsTab != null) requestsTab.setDisable(!PermissionService.allowed(PermissionService.Permission.REQUESTS_READ));
+
+        if (employeesTab != null) {
+            employeesTab.setDisable(
+                    !PermissionService.allowed(PermissionService.Permission.EMPLOYEES_READ));
+        }
+
+        if (requestsTab != null) {
+            requestsTab.setDisable(
+                    !PermissionService.allowed(PermissionService.Permission.REQUESTS_READ));
+        }
+
         if (customersOpsTab != null) customersOpsTab.setDisable(!customers);
         if (salesRefundsTab != null) salesRefundsTab.setDisable(!sales);
         if (purchaseOrdersTab != null) purchaseOrdersTab.setDisable(!purchases);
         if (expensesProfitTab != null) expensesProfitTab.setDisable(!reports);
-        if (auditReconciliationTab != null) auditReconciliationTab.setDisable(!reports && !admin);
+
+        // Allow opening Audit / Reconciliation tab.
+        // DAO permissions still protect restricted data and actions.
+
+// Restrict Audit / Reconciliation / Backup tab by role permissions
+        boolean canAccessAudit =
+                PermissionService.allowed(PermissionService.Permission.AUDIT_READ)
+                        || PermissionService.allowed(PermissionService.Permission.REPORTS_READ)
+                        || PermissionService.allowed(PermissionService.Permission.SETTINGS);
+
+        if (auditReconciliationTab != null) {
+            auditReconciliationTab.setDisable(!canAccessAudit);
+        }
+
+
+        // Refund button permission
+        if (processRefundButton != null) {
+            processRefundButton.setDisable(!canRefund);
+        }
+
+        // Database backup and restore permissions
+        if (backupButton != null) {
+            backupButton.setDisable(!canManageDatabase);
+        }
+
+        if (restoreButton != null) {
+            restoreButton.setDisable(!canManageDatabase);
+        }
+
+        if (backupRestorePathField != null) {
+            backupRestorePathField.setDisable(!canManageDatabase);
+        }
+
+        if (backupRestoreDatabaseField != null) {
+            backupRestoreDatabaseField.setDisable(!canManageDatabase);
+        }
     }
 
     private void setNav(Button button,boolean allowed) {
@@ -981,24 +1059,46 @@ public class StaffDashboardController {
     private void configureOperations() {
 
         // Customer Requests table uses structured RequestRow records.
-        if (requestsOpsCol != null) {
-            requestsOpsCol.setCellValueFactory(cell -> {
-                OperationsDAO.RequestRow r = cell.getValue();
+        // Customer Requests table columns
+        if (requestIdCol != null)
+            requestIdCol.setCellValueFactory(
+                    x -> new ReadOnlyStringWrapper(String.valueOf(x.getValue().id()))
+            );
 
-                String value =
-                        "Request #" + r.id()
-                                + " | Customer: " + safe(r.customer())
-                                + " | Book: " + safe(r.title())
-                                + " | Author: " + safe(r.author())
-                                + " | Qty: " + r.qty()
-                                + " | Date: " + safe(r.requestDate())
-                                + " | Status: " + safe(r.status())
-                                + " | Note: " + safe(r.staffNote());
+        if (requestCustomerCol != null)
+            requestCustomerCol.setCellValueFactory(
+                    x -> new ReadOnlyStringWrapper(safe(x.getValue().customer()))
+            );
 
-                return new ReadOnlyStringWrapper(value);
-            });
-        }
+        if (requestTitleCol != null)
+            requestTitleCol.setCellValueFactory(
+                    x -> new ReadOnlyStringWrapper(safe(x.getValue().title()))
+            );
 
+        if (requestAuthorCol != null)
+            requestAuthorCol.setCellValueFactory(
+                    x -> new ReadOnlyStringWrapper(safe(x.getValue().author()))
+            );
+
+        if (requestQtyCol != null)
+            requestQtyCol.setCellValueFactory(
+                    x -> new ReadOnlyStringWrapper(String.valueOf(x.getValue().qty()))
+            );
+
+        if (requestDateCol != null)
+            requestDateCol.setCellValueFactory(
+                    x -> new ReadOnlyStringWrapper(safe(x.getValue().requestDate()))
+            );
+
+        if (requestStatusCol != null)
+            requestStatusCol.setCellValueFactory(
+                    x -> new ReadOnlyStringWrapper(safe(x.getValue().status()))
+            );
+
+        if (requestStaffNoteCol != null)
+            requestStaffNoteCol.setCellValueFactory(
+                    x -> new ReadOnlyStringWrapper(safe(x.getValue().staffNote()))
+            );
         if (employeesOpsCol != null)
             employeesOpsCol.setCellValueFactory(x -> new ReadOnlyStringWrapper(x.getValue().value()));
 
@@ -1010,6 +1110,60 @@ public class StaffDashboardController {
 
         if (salesOpsCol != null)
             salesOpsCol.setCellValueFactory(x -> new ReadOnlyStringWrapper(x.getValue().value()));
+
+        // Automatically fill Sale ID fields when a sales row is selected
+        if (salesOpsTable != null) {
+
+            salesOpsTable.getSelectionModel()
+                    .selectedItemProperty()
+                    .addListener((observable, oldRow, newRow) -> {
+
+                        if (newRow == null) {
+                            return;
+                        }
+
+                        try {
+                            String rowValue = newRow.value();
+
+                            if (rowValue == null || !rowValue.startsWith("#")) {
+                                return;
+                            }
+
+                            int separatorIndex = rowValue.indexOf(" | ");
+
+                            if (separatorIndex <= 1) {
+                                return;
+                            }
+
+                            String idText = rowValue.substring(1, separatorIndex).trim();
+
+                            int saleId = Integer.parseInt(idText);
+
+                            if (saleId <= 0) {
+                                return;
+                            }
+
+                            String selectedSaleId = String.valueOf(saleId);
+
+                            if (codSaleIdField != null) {
+                                codSaleIdField.setText(selectedSaleId);
+                            }
+
+                            if (deliverySaleIdField != null) {
+                                deliverySaleIdField.setText(selectedSaleId);
+                            }
+
+                            if (refundSaleIdField != null) {
+                                refundSaleIdField.setText(selectedSaleId);
+                            }
+
+                        } catch (NumberFormatException ex) {
+                            opsError(new IllegalArgumentException(
+                                    "Could not read the selected Sale ID."
+                            ));
+                        }
+                    });
+        }
 
         if (purchaseOpsCol != null)
             purchaseOpsCol.setCellValueFactory(x -> new ReadOnlyStringWrapper(x.getValue().value()));
@@ -1097,6 +1251,19 @@ public class StaffDashboardController {
                     "ACTIVE",
                     "INACTIVE"
             ));
+        }
+
+        // Customer Request Status Dropdown
+        if (requestStatusField != null) {
+            requestStatusField.setItems(FXCollections.observableArrayList(
+                    "PENDING",
+                    "ORDERED",
+                    "ARRIVED",
+                    "INFORMED",
+                    "CANCELLED"
+            ));
+
+            requestStatusField.setPromptText("Select Status");
         }
 
         if (expenseDateField != null)
@@ -1567,20 +1734,48 @@ public class StaffDashboardController {
         }
     }
 
+
     @FXML
     private void collectCodCash() {
         try {
-            int id = Integer.parseInt(codSaleIdField.getText().trim());
+            String saleIdText = codSaleIdField.getText();
+
+            if (saleIdText == null || saleIdText.trim().isEmpty()) {
+                opsError(new IllegalArgumentException(
+                        "Please select an order or enter a valid COD Sale ID."
+                ));
+                return;
+            }
+
+            int id;
+
+            try {
+                id = Integer.parseInt(saleIdText.trim());
+            } catch (NumberFormatException e) {
+                opsError(new IllegalArgumentException(
+                        "Invalid Sale ID. Please enter a valid numeric ID."
+                ));
+                return;
+            }
+
+            if (id <= 0) {
+                opsError(new IllegalArgumentException(
+                        "Sale ID must be greater than zero."
+                ));
+                return;
+            }
 
             salesDAO.collectCashOnDelivery(id);
 
             refreshSalesOps();
+
             opsMessage("COD cash collection recorded. Order marked PAID.");
 
         } catch (Exception e) {
             opsError(e);
         }
     }
+
 
     @FXML
     private void cancelCodOrder() {
@@ -1616,21 +1811,89 @@ public class StaffDashboardController {
         }
     }
 
+
     @FXML
     private void refundSaleOps() {
         try {
-            Integer productId = refundProductIdField.getText().isBlank()
-                    ? null
-                    : Integer.valueOf(refundProductIdField.getText().trim());
+            PermissionService.require(PermissionService.Permission.REFUNDS);
+            // Validate Sale ID
+            String saleIdText = refundSaleIdField.getText();
 
-            int returnedQty = refundQtyField.getText().isBlank()
-                    ? 0
-                    : Integer.parseInt(refundQtyField.getText().trim());
+            if (saleIdText == null || saleIdText.isBlank()) {
+                opsMessage("Please enter the Sale ID.");
+                refundSaleIdField.requestFocus();
+                return;
+            }
 
+            int saleId = Integer.parseInt(saleIdText.trim());
+
+            if (saleId <= 0) {
+                opsMessage("Sale ID must be greater than zero.");
+                refundSaleIdField.requestFocus();
+                return;
+            }
+
+            // Validate refund amount
+            String amountText = refundAmountField.getText();
+
+            if (amountText == null || amountText.isBlank()) {
+                opsMessage("Please enter the refund amount.");
+                refundAmountField.requestFocus();
+                return;
+            }
+
+            BigDecimal refundAmount = new BigDecimal(amountText.trim());
+
+            if (refundAmount.compareTo(BigDecimal.ZERO) <= 0) {
+                opsMessage("Refund amount must be greater than zero.");
+                refundAmountField.requestFocus();
+                return;
+            }
+
+            // Validate reason
+            String reason = refundReasonField.getText();
+
+            if (reason == null || reason.isBlank()) {
+                opsMessage("Please enter the refund reason.");
+                refundReasonField.requestFocus();
+                return;
+            }
+
+            // Optional returned product ID
+            String productText = refundProductIdField.getText();
+
+            Integer productId = null;
+
+            if (productText != null && !productText.isBlank()) {
+                productId = Integer.parseInt(productText.trim());
+
+                if (productId <= 0) {
+                    opsMessage("Product ID must be greater than zero.");
+                    refundProductIdField.requestFocus();
+                    return;
+                }
+            }
+
+            // Optional returned quantity
+            String qtyText = refundQtyField.getText();
+
+            int returnedQty = 0;
+
+            if (qtyText != null && !qtyText.isBlank()) {
+                returnedQty = Integer.parseInt(qtyText.trim());
+
+                if (returnedQty <= 0) {
+                    opsMessage("Returned quantity must be greater than zero.");
+                    refundQtyField.requestFocus();
+                    return;
+                }
+            }
+
+            // Process refund
             new lk.dumindu.bookshop.dao.RefundDAO().refund(
-                    Integer.parseInt(refundSaleIdField.getText().trim()),
-                    new BigDecimal(refundAmountField.getText().trim()),
-                    refundReasonField.getText(),
+                    saleId,
+                    refundAmount,
+                    reason.trim(),
                     productId,
                     returnedQty
             );
@@ -1638,10 +1901,13 @@ public class StaffDashboardController {
             refreshSalesOps();
             opsMessage("Refund recorded and audited.");
 
+        } catch (NumberFormatException e) {
+            opsMessage("Please enter valid numbers for Sale ID, amount, product ID and quantity.");
         } catch (Exception e) {
             opsError(e);
         }
     }
+
 
     @FXML
     private void refreshPurchaseOps() {
@@ -1715,13 +1981,12 @@ public class StaffDashboardController {
         }
     }
 
+
     @FXML
     private void approvePurchaseOps() {
         try {
-            System.out.println("APPROVE PURCHASE BUTTON CLICKED");
 
-            System.out.println("PO ID FIELD: " +
-                    (poIdField == null ? "NULL" : poIdField.getText()));
+            System.out.println("APPROVE PURCHASE BUTTON CLICKED");
 
             if (poIdField == null || poIdField.getText().isBlank()) {
                 throw new IllegalArgumentException(
@@ -1729,11 +1994,11 @@ public class StaffDashboardController {
                 );
             }
 
-            int poId = Integer.parseInt(poIdField.getText().trim());
+            String poNumber = poIdField.getText().trim();
 
-            System.out.println("APPROVING PO ID: " + poId);
+            System.out.println("APPROVING PO NUMBER: " + poNumber);
 
-            new lk.dumindu.bookshop.dao.PurchaseDAO().approve(poId);
+            new lk.dumindu.bookshop.dao.PurchaseDAO().approve(poNumber);
 
             System.out.println("PURCHASE APPROVAL SUCCESS");
 
@@ -1746,19 +2011,29 @@ public class StaffDashboardController {
         }
     }
 
+
+
     @FXML
     private void loadPurchaseLinesOps() {
         try {
+
+            if (poIdField == null || poIdField.getText().isBlank()) {
+                throw new IllegalArgumentException(
+                        "Please select a purchase order first."
+                );
+            }
+
+            String poNumber = poIdField.getText().trim();
+
             fillRows(
                     purchaseOpsTable,
-                    operationsDAO.purchaseLines(
-                            Integer.parseInt(poIdField.getText().trim())
-                    )
+                    operationsDAO.purchaseLines(poNumber)
             );
 
             opsMessage("Purchase order lines loaded.");
 
         } catch (Exception e) {
+            e.printStackTrace();
             opsError(e);
         }
     }
@@ -1913,6 +2188,7 @@ public class StaffDashboardController {
     @FXML
     private void restoreDatabaseOps() {
         try {
+            PermissionService.require(PermissionService.Permission.SETTINGS);
             if (backupRestorePathField == null
                     || backupRestorePathField.getText() == null
                     || backupRestorePathField.getText().isBlank()) {
@@ -1996,6 +2272,7 @@ public class StaffDashboardController {
     @FXML
     private void backupDatabaseOps() {
         try {
+            PermissionService.require(PermissionService.Permission.SETTINGS);
             System.out.println("BACKUP BUTTON CLICKED");
 
             lk.dumindu.bookshop.service.DatabaseBackupService service =
